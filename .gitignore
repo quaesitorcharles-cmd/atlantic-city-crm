@@ -1,0 +1,5 @@
+node_modules/
+.env
+*.log
+pruebas/node_modules/
+pruebas/resultados/

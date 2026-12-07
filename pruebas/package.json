@@ -1,0 +1,11 @@
+{
+  "name": "atlantic-city-crm-pruebas",
+  "private": true,
+  "description": "Pruebas funcionales (navegador), de accesibilidad y no funcionales del sistema en ejecución",
+  "scripts": {
+    "no-funcionales": "node no_funcionales.js"
+  },
+  "dependencies": {
+    "axe-core": "^4.10.0"
+  }
+}
