@@ -18,6 +18,8 @@ async function inicializar(nombreBase = process.env.DB_NAME || 'atlantic_city') 
     multipleStatements: true
   });
   try {
+    // Los datos de prueba usan NOW() y CURDATE(): se cargan en hora de Lima
+    await conexion.query('SET time_zone = ?', [process.env.DB_ZONA_HORARIA || '-05:00']);
     await conexion.query(leer('schema.sql'));
     await conexion.query(leer('seed.sql'));
   } finally {
