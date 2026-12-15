@@ -379,6 +379,12 @@ def main():
             nuevo.click('a:has-text("+ Nuevo cliente")')
             nuevo.goto(URL + '/clientes')
             expect(nuevo.locator('#clave')).to_be_visible(timeout=5000)
+            # Sustitutorio: la pantalla de ingreso explica el motivo y el login informa la desactivación
+            expect(nuevo.locator('.alert-warning')).to_contain_text('desactivado')
+            nuevo.fill('#correo', 'diego.recepcion@atlanticcity.test')
+            nuevo.fill('#clave', 'Recepcion2026')
+            nuevo.click('button:has-text("Ingresar")')
+            expect(nuevo.locator('.alert-danger')).to_contain_text('Su usuario está desactivado')
         pf23()
 
         @caso('PF-24', 'Admin TI', 'El administrador no puede desactivarse ni cambiarse el rol a sí mismo')
