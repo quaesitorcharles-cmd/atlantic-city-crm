@@ -297,7 +297,13 @@ test('PI-15 el admin crea, desactiva y reactiva usuarios; un usuario desactivado
   assert.equal(off.body.activo, 0);
   assert.equal((await request(app).get('/api/promociones').set('Authorization', `Bearer ${tokenSofia}`)).status, 401,
     'su sesión abierta deja de funcionar');
-  assert.equal((await request(app).post('/api/auth/login').send({ correo: nuevo.correo, clave: nuevo.clave })).status, 401);
+  // Sustitutorio: con la clave correcta se informa que la cuenta está desactivada (observación del revisor externo)
+  const loginOff = await request(app).post('/api/auth/login').send({ correo: nuevo.correo, clave: nuevo.clave });
+  assert.equal(loginOff.status, 403);
+  assert.equal(loginOff.body.error, 'Su usuario está desactivado. Consulte con TI');
+  // con la clave errada sigue el mensaje genérico (no revela si la cuenta existe)
+  assert.equal((await request(app).post('/api/auth/login').send({ correo: nuevo.correo, clave: 'mala-clave1' })).body.error,
+    'Correo o contraseña incorrectos');
   const activos = (await request(app).get('/api/usuarios').set(auth('atencion'))).body;
   assert.ok(!activos.some(u => u.id === c.body.id), 'no aparece para asignar responsables');
 
