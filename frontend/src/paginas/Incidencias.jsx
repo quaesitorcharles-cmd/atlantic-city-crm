@@ -83,7 +83,7 @@ export default function Incidencias() {
       {!lista ? <Cargando /> : (
         <div className="card ac-tarjeta table-responsive">
           <table className="table mb-0">
-            <thead><tr><th>Fecha</th><th>Cliente</th><th>Tipo</th><th>Descripción</th><th>Responsable</th><th>Estado</th></tr></thead>
+            <thead><tr><th>Fecha</th><th>Cliente</th><th>Tipo</th><th>Descripción</th><th>Responsable</th><th>Estado</th><th>Cierre</th></tr></thead>
             <tbody>
               {lista.map(i => (
                 <tr key={i.id}>
@@ -97,9 +97,10 @@ export default function Incidencias() {
                       <option value="abierta">Abierta</option><option value="en_proceso">En proceso</option><option value="cerrada">Cerrada</option>
                     </select>
                   </td>
+                  <td className="small">{i.estado === 'cerrada' ? fechaCorta(i.cerrada_en) : '—'}</td>
                 </tr>
               ))}
-              {lista.length === 0 && <tr><td colSpan="6" className="text-muted">Sin registros.</td></tr>}
+              {lista.length === 0 && <tr><td colSpan="7" className="text-muted">Sin registros.</td></tr>}
             </tbody>
           </table>
         </div>

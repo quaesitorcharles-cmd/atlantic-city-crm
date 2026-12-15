@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { api } from '../api.js';
+import { api, tomarAviso } from '../api.js';
 import { Alerta } from '../componentes.jsx';
 
 export default function Login({ alEntrar }) {
@@ -7,6 +7,7 @@ export default function Login({ alEntrar }) {
   const [clave, setClave] = useState('');
   const [error, setError] = useState(null);
   const [enviando, setEnviando] = useState(false);
+  const [aviso] = useState(() => tomarAviso());
 
   async function enviar(e) {
     e.preventDefault();
@@ -26,6 +27,7 @@ export default function Login({ alEntrar }) {
       <form className="card ac-tarjeta p-4" style={{ width: 360 }} onSubmit={enviar} noValidate>
         <h1 className="h4 mb-1" style={{ color: 'var(--ac-azul)' }}>Atlantic City</h1>
         <p className="text-muted small">Sistema piloto de gestión de clientes</p>
+        {aviso && !error && <div className="alert alert-warning" role="alert">{aviso}</div>}
         <Alerta error={error} />
         <label className="form-label" htmlFor="correo">Correo</label>
         <input id="correo" type="email" className="form-control mb-3" value={correo}

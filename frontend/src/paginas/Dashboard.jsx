@@ -10,6 +10,15 @@ const REPORTES = [
   ['incidencias', 'Quejas']
 ];
 
+// Primer y último día del mes anterior, en formato AAAA-MM-DD (hora local)
+function mesAnterior(hoy = new Date()) {
+  const dosDigitos = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${dosDigitos(d.getMonth() + 1)}-${dosDigitos(d.getDate())}`;
+  const inicio = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1);
+  const fin = new Date(hoy.getFullYear(), hoy.getMonth(), 0);
+  return { desde: iso(inicio), hasta: iso(fin) };
+}
+
 export default function Dashboard() {
   const [datos, setDatos] = useState(null);
   const [error, setError] = useState(null);
@@ -65,6 +74,7 @@ export default function Dashboard() {
           <div><label className="form-label small mb-0" htmlFor="hasta">Hasta</label>
             <input id="hasta" type="date" className="form-control form-control-sm" value={rango.hasta} onChange={e => setRango({ ...rango, hasta: e.target.value })} /></div>
           <button className="btn btn-sm btn-primary">Aplicar</button>
+          <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => cargar(mesAnterior())}>Mes anterior</button>
           <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => cargar({})}>Últimos 30 días</button>
         </form>
       </div>
