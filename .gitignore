@@ -3,3 +3,4 @@ node_modules/
 *.log
 pruebas/node_modules/
 pruebas/resultados/
+__pycache__/

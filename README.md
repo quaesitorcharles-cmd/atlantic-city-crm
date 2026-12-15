@@ -3,7 +3,17 @@
 Proyecto del curso **Proyecto Desarrollo de los Componentes de la Capa de Vista** (IDAT, II.02.2026-III).
 Autor: **Carlos Oraldo Falcon Castellano** · Docente: Mg. Daniel Arias Huallullo.
 
-> Entrega de la Evaluación Final. Todos los datos son **ficticios**.
+> Entrega de la Evaluación Final, actualizada para la **evaluación sustitutoria (15/12/2026)**. Todos los datos son **ficticios**.
+
+### Cambios de la versión del sustitutorio (retroalimentación del revisor externo)
+
+| Observación del revisor | Ajuste realizado |
+|---|---|
+| La fecha de cierre de las quejas no se veía en pantalla | Nueva columna **Cierre** en Atención al cliente |
+| El usuario desactivado veía "Correo o contraseña incorrectos" y la otra sesión volvía al login sin explicación | El login responde **"Su usuario está desactivado. Consulte con TI"** y la pantalla de ingreso muestra el motivo del cierre de sesión |
+| Para ver el mes anterior había que escribir las fechas a mano | Botón **Mes anterior** en el dashboard |
+| Costó configurar MySQL al instalar | Instrucciones para crear un usuario de MySQL (abajo) |
+| En las capturas, las quejas y visitas quedaron con 5 horas de diferencia (MySQL del revisor en UTC) | Cada conexión fija la hora de Lima (`SET time_zone`, variable `DB_ZONA_HORARIA`) |
 
 ## Tecnologías
 
@@ -33,6 +43,18 @@ Autor: **Carlos Oraldo Falcon Castellano** · Docente: Mg. Daniel Arias Huallull
 ## Instalación y ejecución
 
 Requisitos: **Node.js 20 o superior** y **MySQL 8** instalados.
+
+> **Si MySQL no deja entrar con `root` y contraseña** (pasa en Linux, donde `root` usa autenticación del sistema), cree un usuario propio para el proyecto y use ese usuario en el `.env`:
+>
+> ```sql
+> -- Entrar como administrador: sudo mysql   (en Windows: mysql -u root -p)
+> CREATE USER 'atlantic'@'localhost' IDENTIFIED BY 'una-clave-segura';
+> GRANT ALL PRIVILEGES ON atlantic_city.* TO 'atlantic'@'localhost';
+> GRANT ALL PRIVILEGES ON atlantic_city_test.* TO 'atlantic'@'localhost';
+> FLUSH PRIVILEGES;
+> ```
+>
+> Luego, en `backend/.env`: `DB_USER=atlantic` y `DB_PASSWORD=una-clave-segura`.
 
 ```bash
 # 1. Backend: dependencias y configuración
