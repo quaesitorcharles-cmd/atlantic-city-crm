@@ -14,10 +14,16 @@ const pool = mysql.createPool({
   decimalNumbers: true     // DECIMAL llega como número
 });
 
+// Hora de Lima en cada conexión: NOW(), CURDATE() y las fechas por defecto no dependen
+// de la zona horaria del servidor MySQL (observación de la revisión externa: un MySQL en UTC
+// guardaba las visitas y quejas con 5 horas de diferencia). Perú no usa horario de verano.
+const ZONA_HORARIA = process.env.DB_ZONA_HORARIA || '-05:00';
+pool.pool.on('connection', conexion => conexion.query('SET time_zone = ?', [ZONA_HORARIA]));
+
 // Atajo: ejecuta una consulta parametrizada (evita inyección SQL) y devuelve las filas
 async function query(sql, params = []) {
   const [filas] = await pool.execute(sql, params);
   return filas;
 }
 
-module.exports = { pool, query };
+module.exports = { pool, query, ZONA_HORARIA };
