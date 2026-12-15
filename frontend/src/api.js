@@ -1,6 +1,18 @@
 // Cliente HTTP del frontend: agrega el token y convierte errores en mensajes claros
 
 const CLAVE_SESION = 'ac_sesion';
+const CLAVE_AVISO = 'ac_aviso';
+
+// Lee y borra el motivo por el que se cerró la sesión (se muestra una sola vez)
+export function tomarAviso() {
+  try {
+    const aviso = sessionStorage.getItem(CLAVE_AVISO);
+    sessionStorage.removeItem(CLAVE_AVISO);
+    return aviso;
+  } catch {
+    return null;
+  }
+}
 
 export function leerSesion() {
   try {
@@ -40,6 +52,8 @@ export async function api(ruta, { metodo = 'GET', datos } = {}) {
   const cuerpo = await respuesta.json().catch(() => null);
   if (respuesta.status === 401 && ruta !== '/auth/login') {
     guardarSesion(null);
+    // Se guarda el motivo (por ejemplo, usuario desactivado) para mostrarlo en el inicio de sesión
+    try { sessionStorage.setItem(CLAVE_AVISO, cuerpo?.error || 'Su sesión terminó. Ingrese nuevamente'); } catch { /* sin almacenamiento */ }
     window.location.href = '/login';
   }
   if (!respuesta.ok) throw new ErrorApi(respuesta.status, cuerpo);
